@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Sync dependencies
+        run: uv sync --all-extras
+
+      - name: Ruff lint
+        run: uv run ruff check .
+
+      - name: Ruff format
+        run: uv run ruff format --check .
+
+      - name: Mypy
+        run: uv run mypy .
+
+      - name: Pytest
+        run: uv run pytest -q -o addopts='' --cov --cov-report=term-missing --cov-report=xml
+
+      - name: Diff coverage (comment-only changes ignored)
+        run: |
+          git diff origin/main...HEAD | uv run python scripts/filter_comment_only_diff.py > /tmp/filtered.diff
+          uv run diff-cover coverage.xml --diff-file /tmp/filtered.diff --fail-under=90
+
+      - name: Pytest conformance
+        run: uv run pytest --conformance -v -o addopts=''
+
+      - name: Install build and twine
+        run: uv pip install build twine
+
+      - name: Build sdist and wheel
+        run: uv run python -m build --outdir dist/
+
+      - name: Check distribution
+        run: uv run twine check dist/*
+
+      - name: Install built wheel into a clean venv with subshim[testkit] from PyPI
+        run: |
+          uv venv --no-cache /tmp/subshim-ci-venv
+          uv pip install --python /tmp/subshim-ci-venv/bin/python \
+            "subshim[testkit]" dist/*.whl
+
+      - name: Run conformance and plugins list from the clean venv
+        run: |
+          mkdir -p /tmp/subshim-ci-empty
+          cd /tmp/subshim-ci-empty
+          /tmp/subshim-ci-venv/bin/pytest --conformance -v -o addopts=''
+          export COLUMNS=200
+          output=$(/tmp/subshim-ci-venv/bin/subshim plugins list 2>&1) || exit $?
+          printf '%s\n' "$output"
+          printf '%s\n' "$output" | grep -q 'enricher_load_failed\|load_failed' && { echo "enricher load failure detected"; exit 1; }
+          printf '%s\n' "$output" | grep -Eq 'subshim-enricher-template#example.*loaded|loaded.*subshim-enricher-template#example' || { echo "example enricher did not load"; exit 1; }
