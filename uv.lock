@@ -1172,7 +1172,7 @@ wheels = [
 
 [[package]]
 name = "subshim"
-version = "1.5.1"
+version = "1.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
@@ -1188,9 +1188,9 @@ dependencies = [
     { name = "typer" },
     { name = "uvicorn", extra = ["standard"] },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0f/5e/6113c960693b43b3a421edc8cec7a5077e4b6c3b20d27635c5e87b74b096/subshim-1.5.1.tar.gz", hash = "sha256:eac11682bc79b1f225cbb23cfdb6d96c6ab384bd5ff1ecbe5de00e0d6a59314b", size = 1273235, upload-time = "2026-12-26T21:02:55.145Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/20/43/3e310a5a57c7f0ae854bd269a168070312bdcba0f9a2301c4a58937981f4/subshim-1.6.0.tar.gz", hash = "sha256:3bd053bff2f055ce200c378da8cb8c3c14362a0385149b87b59e64fa4316eb7d", size = 1314056, upload-time = "2026-12-27T02:00:03.833Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c6/2b/dc40d1aaca4ef5bdd9d989d333d0d3d96ec797ffe1d94fd70a6b278e0fdf/subshim-1.5.1-py3-none-any.whl", hash = "sha256:89ade256738ea595401a48902b4f980b098745182871e870bb15936d621ce156", size = 280408, upload-time = "2026-12-26T21:02:53.553Z" },
+    { url = "https://files.pythonhosted.org/packages/40/1f/ab9728a32ce1279e6977882f53826fae147360447141dbc86e4148948305/subshim-1.6.0-py3-none-any.whl", hash = "sha256:78510d6b8a97b4577e11ad5af696b746d00f46b0edd3c5707ec9cbe13a05ec9c", size = 289230, upload-time = "2026-12-27T02:00:02.084Z" },
 ]
 
 [package.optional-dependencies]
