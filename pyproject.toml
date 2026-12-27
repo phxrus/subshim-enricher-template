@@ -22,7 +22,7 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Topic :: Multimedia :: Sound/Audio :: Players",
 ]
-dependencies = ["subshim>=1.2.0"]
+dependencies = ["subshim>=1.6.3"]
 
 [project.optional-dependencies]
 "subshim-plugin-api-1" = []
@@ -34,7 +34,7 @@ dev = [
     "ruff>=0.5.0",
     "mypy>=1.10.0",
 ]
-testkit = ["subshim[testkit]>=1.2.0"]
+testkit = ["subshim[testkit]>=1.6.3"]
 
 [project.entry-points."subshim.enrichers"]
 example = "subshim_enricher_template.enricher:ExampleEnricher"

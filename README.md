@@ -14,7 +14,7 @@ the `EnricherProvider` contract, not a real metadata service.
 
 | File | Purpose |
 |------|---------|
-| `pyproject.toml` | setuptools backend, `src/` layout, `subshim>=1.2.0` dependency, `subshim.enrichers` entry point, `subshim-plugin-api-1` extra |
+| `pyproject.toml` | setuptools backend, `src/` layout, `subshim>=1.6.3` dependency, `subshim.enrichers` entry point, `subshim-plugin-api-1` extra |
 | `src/subshim_enricher_template/__init__.py` | Package marker with `__version__` |
 | `src/subshim_enricher_template/enricher.py` | `ExampleEnricher` (`EnricherProvider` subclass) returning a `MetadataPatch` |
 | `tests/` | Entry-point/metadata smoke tests and behavioural tests for the example enricher |
@@ -80,7 +80,7 @@ https://github.com/phxrus/subshim/blob/main/docs/plugin-api/enricher.md
 editable mode:
 
 ```bash
-pip install "subshim[testkit]>=1.2.0"
+pip install "subshim[testkit]>=1.6.3"
 pip install -e ".[testkit]"
 ```
 
@@ -107,11 +107,10 @@ The suite discovers every installed `subshim.enrichers` entry point. Enricher
 conformance cases ship in `subshim[testkit]` 1.6.0+ (A1): `EnricherProvider`
 subclass, non-empty `id`/`name`, int `priority`, bool `requires_audio`,
 capability subset and mapped methods, `enrich` returning `MetadataPatch`,
-`requires_audio` skip without audio, and optional idempotent `close()`. On
-older 1.5.x releases the testkit runs provider conformance only; because this
-template installs no provider, those cases are skipped and the run still
-passes. CI installs `subshim[testkit]` from PyPI, so after the 1.6.0 release
-the same workflow exercises the enricher cases without a template change.
+`requires_audio` skip without audio, and optional idempotent `close()`. The
+template requires `subshim[testkit]>=1.6.3`, so the enricher cases always run;
+CI installs the current `subshim[testkit]` release from PyPI and exercises them
+from both the editable checkout and the installed wheel.
 
 ## What CI checks
 
@@ -221,7 +220,7 @@ needed. `subshim plugins list` remains the status check (it honours
 Outside Docker (or for local development), install with pip instead:
 
 ```bash
-pip install "subshim[testkit]>=1.2.0"
+pip install "subshim[testkit]>=1.6.3"
 pip install -e ".[testkit]"
 ```
 
