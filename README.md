@@ -65,6 +65,10 @@ Then:
    mismatched extra skips the enricher without importing it. If core's
    `PLUGIN_API_VERSION` changes, bump the extra name accordingly.
 
+The template package `subshim-enricher-template` is not published on PyPI.
+After you rename it, publish your own distribution to PyPI or another package
+index; `subshim plugins sync` installs that renamed package, not this scaffold.
+
 The full enricher authoring guide is authoritative:
 https://github.com/phxrus/subshim/blob/main/docs/plugin-api/enricher.md
 (see also
@@ -132,8 +136,9 @@ secrets are used.
 
 ## Configure in subshim
 
-The enricher id is `example`. Enable enrichment globally and (optionally) tune
-the enricher in `config.yaml`:
+The example enricher id is `example` (after copying and renaming the template,
+use your own id and replace `example`/`EXAMPLE` in the snippets below). Enable
+enrichment globally and (optionally) tune the enricher in `config.yaml`:
 
 ```yaml
 enrichment:
@@ -166,12 +171,14 @@ an indexed track with `subshim enrich <track-id>` (honours
 ## Install via `subshim plugins sync` and `/plugins`
 
 Plugin **installation** is driven by a separate manifest, `/config/plugins.yaml`
-(not `config.yaml`). Publish a release wheel of your enricher to PyPI or a
-package index, then pin the exact `name==version` in the manifest:
+(not `config.yaml`). Once you have copied, renamed, and published your own
+enricher package to PyPI or a package index, pin the exact `name==version` in
+the manifest. The template itself is not published on PyPI; the name below is
+a placeholder:
 
 ```yaml
 plugins:
-  - subshim-enricher-template==0.1.0
+  - your-enricher==1.0.0
 ```
 
 Then fill the plugin target:
@@ -221,15 +228,18 @@ pip install -e ".[testkit]"
 ## Disable or uninstall
 
 - **Disable without uninstalling**: set `enrichment.enabled: false` (master
-  switch) or `enrichment.enrichers.example.enabled: false`
-  (`SUBSHIM_ENRICHMENT__ENRICHERS__EXAMPLE__ENABLED=false`) and restart the
+  switch) or `enrichment.enrichers.<id>.enabled: false` for your enricher id
+  (for the scaffold example: `enrichment.enrichers.example.enabled: false` or
+  `SUBSHIM_ENRICHMENT__ENRICHERS__EXAMPLE__ENABLED=false`) and restart the
   container. `subshim plugins list` then shows `enabled=false`.
-- **Uninstall from `/plugins`**: remove the pin from `/config/plugins.yaml`,
-  run `subshim plugins sync --manifest /config/plugins.yaml --target /plugins`
+- **Uninstall from `/plugins`**: remove your package pin (for example
+  `your-enricher==1.0.0`) from `/config/plugins.yaml`, run
+  `subshim plugins sync --manifest /config/plugins.yaml --target /plugins`
   again (the removed manifest-managed distribution is deleted), and restart
   the container.
-- **Uninstall from a local environment**: `pip uninstall
-  subshim-enricher-template`.
+- **Uninstall from a local environment**: `pip uninstall your-enricher`, using
+  your renamed distribution name from `pyproject.toml` (the scaffold's
+  metadata name is `subshim-enricher-template`, version `0.1.0`).
 
 ## License
 
